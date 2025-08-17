@@ -1,0 +1,32 @@
+<mat-toolbar color="primary" style="background: #2196f3;">
+  <span style="font-weight: bold; font-size: 20px; margin-right: 32px;">MeuAppTesteSSO</span>
+  <span class="spacer"></span>
+</mat-toolbar>
+
+<div class="login-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>E-mail</mat-label>
+      <input matInput
+             type="email"
+             formControlName="email"
+             (blur)="onEmailBlur()"
+             required>
+    </mat-form-field>
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Senha</mat-label>
+      <input matInput
+             type="password"
+             formControlName="password"
+             [disabled]="isSSO"
+             required>
+    </mat-form-field>
+    <button mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="loginForm.invalid || (isSSO && !canSubmitSSO)">
+      {{ isSSO ? 'Faça o Login com o seu Identity Provider' : 'Entrar' }}
+    </button>
+    <div *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</div>
+  </form>
+</div>
